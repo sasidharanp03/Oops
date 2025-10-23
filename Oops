@@ -27,6 +27,9 @@ public class Student {//behaviors
 		
 	}
 ----------------------------------------------------------------
+                  Bank statement
+
+
 
 
 
@@ -49,7 +52,7 @@ public class Constructor {
 		System.out.println(sub);
 }
 }
-----------------------------------------------------
+--------------------------------------------------------
    multiply 3 values 
 
     package array;
@@ -68,6 +71,89 @@ public class Constructor {
 		System.out.println(mul);
 }
 }
----------------------------------------------------------
+--------------------------------------------------------------
 
-         
+         Bank azccounts
+
+
+package printing;
+import java.util.Scanner;
+class Bankaccount{
+	   String name;
+	   double balance;
+	   Bankaccount(String name,double balance)
+	   {
+		   this.name=name;
+		   this.balance=balance;
+	   }
+	   void deposit(double amount) {
+		   if(amount>0)
+		   {
+			   balance += amount;
+			   System.out.println("Successfully deposited:"+amount);
+		   }
+		   else {
+			   System.out.println("Deposit amount must be positive.");
+		   }
+	   }
+	   void withdraw(double amount) {
+		   if(amount>0 && amount<=balance)
+		   {
+			   balance-=amount;
+			   System.out.println("Withdrawn"+amount);
+		   }
+		   else {
+			   System.out.println("Invalid or insufficient balance");
+		   }
+	   }
+	   void showbalance()
+	   {
+		   System.out.println("Shoe balance:"+balance);
+	   }
+}
+
+public class Bank {
+
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter your name:");
+		String name=sc.nextLine();
+		System.out.println("Enter initial balance:");
+		double balance=sc.nextInt();
+		Bankaccount account=new Bankaccount(name,balance);
+		int choice;
+		do
+		{
+			System.out.println("\n1.Deposite \n2.Withdraw \n3.show Balace \n4.Exit");
+			System.out.println("Chose an option");
+			choice=sc.nextInt();
+			switch(choice)
+			{
+			case 1:
+				System.out.println("Enter deposit amount");
+				double dep=sc.nextDouble();
+				account.deposit(dep);
+				break;
+			case 2:
+				System.out.println("Enter withdrawel amount");
+				double wd=sc.nextDouble();
+				account.withdraw(wd);
+				break;
+			case 3:
+				account.showbalance();
+				break;
+			case 4:
+				System.out.println("Thank you for using app");
+				break;
+			default:
+				System.out.println("Invalid choice");
+			}
+		}
+			while(choice !=0);
+				sc.close();
+			
+		}
+	
+		
+	}
+--------------------------------------------------------------------
